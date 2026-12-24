@@ -1,11 +1,16 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Playfair_Display } from "next/font/google"
+import { Cormorant_Garamond, Raleway } from "next/font/google"
 import "./globals.css"
 
 // latin-ext je nutný kvůli české diakritice
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" })
-const playfair = Playfair_Display({ subsets: ["latin", "latin-ext"], variable: "--font-playfair" })
+const raleway = Raleway({ subsets: ["latin", "latin-ext"], variable: "--font-raleway" })
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+})
 
 const title = "Alena Ceplová | Svatební fotografka"
 const description =
@@ -26,8 +31,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="cs" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="cs" className={`${raleway.variable} ${cormorant.variable}`}>
+      <body className="font-sans lining-nums antialiased">
         {children}
       </body>
     </html>

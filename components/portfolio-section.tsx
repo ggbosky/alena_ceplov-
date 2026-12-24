@@ -3,59 +3,19 @@
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, X } from "lucide-react"
-import { gallery, strip, type Photo } from "@/lib/site"
+import { categories, photos, type Photo } from "@/lib/site"
 import { cn } from "@/lib/utils"
+import { SectionHeading } from "./ornaments"
 
-const photos = [...gallery, ...strip]
-
-const spans = {
-  full: "md:col-span-12 md:aspect-[2/1]",
-  wide: "md:col-span-7 md:aspect-auto md:h-[38vw] md:max-h-[32rem]",
-  narrow: "md:col-span-5 md:aspect-auto md:h-[38vw] md:max-h-[32rem]",
-  half: "md:col-span-6 md:aspect-[4/3]",
-}
-
-const sizes = {
-  full: "(min-width: 80rem) 80rem, 100vw",
-  wide: "(min-width: 80rem) 58rem, (min-width: 48rem) 70vw, 100vw",
-  narrow: "(min-width: 80rem) 58rem, (min-width: 48rem) 70vw, 100vw",
-  half: "(min-width: 80rem) 54rem, (min-width: 48rem) 67vw, 100vw",
-}
-
-function PhotoButton({
-  photo,
-  onOpen,
-  className,
-  imageSizes,
+function Lightbox({
+  photos,
+  index,
+  onChange,
 }: {
-  photo: Photo
-  onOpen: () => void
-  className?: string
-  imageSizes: string
+  photos: Photo[]
+  index: number | null
+  onChange: (index: number | null) => void
 }) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`Zvětšit fotku: ${photo.alt}`}
-      className={cn(
-        "group relative block cursor-zoom-in overflow-hidden rounded-2xl bg-muted focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-foreground",
-        className,
-      )}
-    >
-      <Image
-        src={photo.src}
-        alt=""
-        fill
-        sizes={imageSizes}
-        style={{ objectPosition: photo.position }}
-        className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
-      />
-    </button>
-  )
-}
-
-function Lightbox({ index, onChange }: { index: number | null; onChange: (index: number | null) => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const isOpen = index !== null
 
@@ -119,43 +79,57 @@ function Lightbox({ index, onChange }: { index: number | null; onChange: (index:
 }
 
 export function PortfolioSection() {
+  const [category, setCategory] = useState<(typeof categories)[number]["id"]>("vse")
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const visible = category === "vse" ? photos : photos.filter((photo) => photo.category === category)
 
   return (
-    <section id="svatby" className="overflow-hidden pb-24 md:pb-36">
-      <div className="relative mx-auto max-w-7xl px-4">
-        <h2 className="mb-10 font-serif text-5xl md:mb-14 md:text-7xl">Svatby</h2>
+    <section id="svatby" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <SectionHeading>Svatby</SectionHeading>
 
-        <div className="grid gap-4 md:grid-cols-12">
-          {gallery.map((photo, i) => (
-            <PhotoButton
-              key={photo.src}
-              photo={photo}
-              onOpen={() => setOpenIndex(i)}
-              className={cn(photo.span === "full" ? "aspect-video" : "aspect-[4/3]", spans[photo.span ?? "full"])}
-              imageSizes={sizes[photo.span ?? "full"]}
-            />
-          ))}
-        </div>
+      <div role="group" aria-label="Filtr fotek" className="mt-8 mb-8 flex flex-wrap justify-center gap-x-8 md:gap-x-11">
+        {categories.map((item) => {
+          const active = item.id === category
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setCategory(item.id)}
+              className={cn(
+                "relative min-h-12 text-sm uppercase tracking-wider after:absolute after:bottom-1 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-olive",
+                active ? "font-medium" : "text-muted-foreground after:hidden hover:text-foreground",
+              )}
+            >
+              {item.label}
+            </button>
+          )
+        })}
       </div>
 
-      <div
-        role="group"
-        aria-label="Další svatební fotky"
-        className="mt-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pt-2 pb-6 xl:scroll-px-[calc((100vw-78rem)/2)] xl:px-[calc((100vw-78rem)/2)]"
-      >
-        {strip.map((photo, i) => (
-          <PhotoButton
+      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {visible.map((photo, i) => (
+          <button
             key={photo.src}
-            photo={photo}
-            onOpen={() => setOpenIndex(gallery.length + i)}
-            className="aspect-[4/5] w-[76vw] shrink-0 snap-start sm:w-[44vw] lg:w-[25rem]"
-            imageSizes="(min-width: 64rem) 56rem, (min-width: 40rem) 98vw, 170vw"
-          />
+            type="button"
+            onClick={() => setOpenIndex(i)}
+            aria-label={`Zvětšit fotku: ${photo.alt}`}
+            style={{ aspectRatio: photo.ratio }}
+            className="group relative mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-cream focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-olive"
+          >
+            <Image
+              src={photo.src}
+              alt=""
+              fill
+              sizes="(min-width: 64rem) 45rem, (min-width: 40rem) 100vw, 180vw"
+              style={{ objectPosition: photo.position }}
+              className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+            />
+          </button>
         ))}
       </div>
 
-      <Lightbox index={openIndex} onChange={setOpenIndex} />
+      <Lightbox photos={visible} index={openIndex} onChange={setOpenIndex} />
     </section>
   )
 }
