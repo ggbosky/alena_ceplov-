@@ -47,7 +47,7 @@ export function Swirl({ className }: { className?: string }) {
 export function SectionHeading({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-col items-center text-center">
-      <h2 className="font-serif text-4xl uppercase tracking-[0.1em] md:text-[2.75rem]">{children}</h2>
+      <h2 className="font-serif text-5xl leading-[1.1] text-balance md:text-6xl">{children}</h2>
       <Swirl className="mt-4" />
     </div>
   )

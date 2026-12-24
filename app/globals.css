@@ -54,8 +54,8 @@ html {
 }
 
 @theme inline {
-  --font-sans: var(--font-raleway), system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-karla), system-ui, sans-serif;
+  --font-serif: var(--font-viaoda), "Georgia", serif;
   --font-mono: ui-monospace, monospace;
   --color-cream: var(--cream);
   --color-sage: var(--sage);

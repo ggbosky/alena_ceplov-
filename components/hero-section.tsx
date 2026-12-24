@@ -26,7 +26,7 @@ export function HeroSection() {
 
       <div className="flex flex-col items-center px-5 pt-6 text-center lg:absolute lg:inset-y-0 lg:left-[4vw] lg:w-[43vw] lg:justify-center lg:px-0 lg:pt-0 lg:pb-[12vh] lg:text-white">
         <Sprig className="w-20" />
-        <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.1] uppercase sm:text-6xl lg:text-[clamp(2.5rem,4vw,4.75rem)]">
+        <h1 className="mt-6 font-serif text-6xl leading-none sm:text-7xl lg:text-[clamp(4rem,6.4vw,7.5rem)]">
           Svatební fotografka
         </h1>
         <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-balance">

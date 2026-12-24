@@ -15,7 +15,7 @@ export function ServicesSection() {
         {services.map(({ Icon, title, text }) => (
           <div key={title} className="flex flex-col items-center text-center">
             <Icon aria-hidden strokeWidth={1.1} className="size-16 text-olive" />
-            <h3 className="mt-5 font-serif text-2xl uppercase tracking-[0.08em]">{title}</h3>
+            <h3 className="mt-5 font-serif text-3xl">{title}</h3>
             <p className="mt-2 max-w-[30ch] leading-relaxed text-muted-foreground">{text}</p>
           </div>
         ))}

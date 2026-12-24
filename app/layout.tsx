@@ -1,16 +1,11 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Cormorant_Garamond, Raleway } from "next/font/google"
+import { Karla, Viaoda_Libre } from "next/font/google"
 import "./globals.css"
 
 // latin-ext je nutný kvůli české diakritice
-const raleway = Raleway({ subsets: ["latin", "latin-ext"], variable: "--font-raleway" })
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-})
+const karla = Karla({ subsets: ["latin", "latin-ext"], variable: "--font-karla" })
+const viaoda = Viaoda_Libre({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-viaoda" })
 
 const title = "Alena Ceplová | Svatební fotografka"
 const description =
@@ -31,8 +26,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="cs" className={`${raleway.variable} ${cormorant.variable}`}>
-      <body className="font-sans lining-nums antialiased">
+    <html lang="cs" className={`${karla.variable} ${viaoda.variable}`}>
+      <body className="font-sans antialiased">
         {children}
       </body>
     </html>

@@ -34,7 +34,7 @@ export function Header() {
         <a
           href="#uvod"
           onClick={() => setIsOpen(false)}
-          className="font-serif text-[1.75rem] font-medium whitespace-nowrap italic"
+          className="font-serif text-3xl whitespace-nowrap"
         >
           Alena Ceplová
         </a>
@@ -46,7 +46,7 @@ export function Header() {
               href={link.href}
               aria-current={active === link.href ? "true" : undefined}
               className={cn(
-                "relative py-3 text-sm uppercase tracking-[0.12em] after:absolute after:bottom-0 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-foreground after:transition-opacity hover:after:opacity-100",
+                "relative py-3 text-base after:absolute after:bottom-0 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-foreground after:transition-opacity hover:after:opacity-100",
                 active === link.href ? "after:opacity-100" : "after:opacity-0",
               )}
             >
@@ -80,7 +80,7 @@ export function Header() {
             key={link.href}
             href={link.href}
             onClick={() => setIsOpen(false)}
-            className="block py-3 uppercase tracking-[0.12em]"
+            className="block py-3 text-lg"
           >
             {link.label}
           </a>

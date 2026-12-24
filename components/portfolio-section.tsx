@@ -97,7 +97,7 @@ export function PortfolioSection() {
               aria-pressed={active}
               onClick={() => setCategory(item.id)}
               className={cn(
-                "relative min-h-12 text-sm uppercase tracking-wider after:absolute after:bottom-1 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-olive",
+                "relative min-h-12 text-base after:absolute after:bottom-1 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-olive",
                 active ? "font-medium" : "text-muted-foreground after:hidden hover:text-foreground",
               )}
             >

@@ -34,7 +34,7 @@ export function ContactSection() {
 
       <div className="mx-auto max-w-2xl overflow-hidden rounded-lg bg-white shadow-[0_8px_40px_rgb(0_0_0/0.1)]">
         <div className="relative bg-olive px-6 pt-14 pb-16 text-center text-white">
-          <h2 className="font-serif text-4xl uppercase tracking-[0.1em] md:text-[2.75rem]">Chystáte svatbu?</h2>
+          <h2 className="font-serif text-5xl leading-[1.1] md:text-6xl">Chystáte svatbu?</h2>
           <p className="mx-auto mt-4 max-w-[38ch] leading-relaxed">
             Napište mi datum a místo. Ozvu se vám a domluvíme se na zbytku.
           </p>
@@ -68,7 +68,7 @@ export function ContactSection() {
           <div className="text-center sm:col-span-2">
             <button
               type="submit"
-              className="mt-2 bg-sage px-10 py-3.5 font-serif text-lg font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-olive hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
+              className="mt-2 bg-sage px-10 py-3.5 text-base font-medium transition-colors hover:bg-olive hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
             >
               Připravit e-mail
             </button>
