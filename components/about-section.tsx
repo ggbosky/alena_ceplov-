@@ -16,9 +16,9 @@ export function AboutSection() {
         </div>
         <div className="flex flex-col items-center justify-center px-6 py-20 text-center lg:px-16">
           <SectionHeading>O mně</SectionHeading>
-          <blockquote className="mt-10 max-w-[32ch] font-serif text-[1.7rem] leading-snug text-pretty md:text-4xl md:leading-snug">
-            Přála bych si umět zastavit čas. Uchopit okamžik v jeho ryzosti a zachytit příběh, který si může každý sám
-            domyslet. Protože každý snímek života má svou cenu!
+          <blockquote className="mt-10 max-w-[36ch] text-xl leading-relaxed text-pretty md:text-2xl md:leading-relaxed">
+            „Přála bych si umět zastavit čas. Uchopit okamžik v jeho ryzosti a zachytit příběh, který si může každý sám
+            domyslet. Protože každý snímek života má svou cenu!“
           </blockquote>
           <p className="mt-8 max-w-[42ch] leading-relaxed text-muted-foreground">
             Jsem Alena Ceplová. Kromě svateb fotím lidi, sport, koně a reportáže z cest.
