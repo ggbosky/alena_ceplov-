@@ -3,6 +3,11 @@ name: GitHub Pages
 on:
   push:
     branches: [claude/nice-davinci-vntx51, main]
+  # Dokud je v Settings → Pages zdroj „Deploy from a branch“, GitHub při každém pushi
+  # nasadí i README. Tohle po něm web nasadí znovu. Po přepnutí na „GitHub Actions“ lze smazat.
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
