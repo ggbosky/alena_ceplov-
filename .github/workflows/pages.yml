@@ -3,15 +3,11 @@ name: GitHub Pages
 on:
   push:
     branches: [claude/nice-davinci-vntx51, main]
-  # Dokud je v Settings → Pages zdroj „Deploy from a branch“, GitHub při každém pushi
-  # nasadí i README. Tohle po něm web nasadí znovu. Po přepnutí na „GitHub Actions“ lze smazat.
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -41,5 +37,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
+      # Dokud je v Settings → Pages zdroj „Deploy from a branch“, GitHub při každém pushi
+      # nasadí i README. Počkáme na něj, aby náš web byl vždy poslední.
+      # Po přepnutí zdroje na „GitHub Actions“ lze tenhle krok smazat.
+      - name: Počkat na výchozí nasazení GitHubu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 36); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" \
+              --jq '[.workflow_runs[] | select(.path | contains("pages-build-deployment"))][0].status // "none"')
+            echo "$status"
+            if [ "$status" = completed ]; then break; fi
+            if [ "$status" = none ] && [ "$i" -ge 4 ]; then break; fi
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v5
